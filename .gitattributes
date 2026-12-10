@@ -1,0 +1,7 @@
+* text=auto
+
+# binari: jangan diubah git
+*.jar binary
+*.png binary
+*.jpg binary
+*.pdf binary

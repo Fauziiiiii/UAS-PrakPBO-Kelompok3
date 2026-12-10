@@ -1,2 +1,17 @@
 /build/
+/dist/
+/out/
 /nbproject/private/
+*.class
+
+# jar: simpan hanya driver yang dipakai
+*.jar
+!lib/postgresql-*.jar
+
+# konfigurasi lokal (tiap anggota punya sendiri)
+.env
+
+# IDE & log
+.idea/
+.vscode/
+*.log
