@@ -1,6 +1,6 @@
 # Menjalankan aplikasi PREVO dari CLI (auto-detect JDK 17+)
 param(
-    [string]$Main = "prevo.ui.TestKoneksi",
+    [string]$Main = "prevo.ui.Main",
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$AppArgs
 )
