@@ -1,7 +1,7 @@
 # Build PREVO (referensi penuh 4 modul) - JDK 17 target
 $ErrorActionPreference = "Stop"
 
-$jdk  = "C:\jdk-24.0.2\bin"
+$jdk  = "C:\Program Files\Java\jdk-24\bin"
 $base = $PSScriptRoot
 
 if (-not (Test-Path "$jdk\javac.exe")) {
