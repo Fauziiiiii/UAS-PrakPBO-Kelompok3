@@ -32,7 +32,7 @@ public class AuthMain {
 
         User calon = authService.prepareMahasiswa(nim, email, name, pass, wa, jur, prodi);
 
-        if (!verifyOtp(sc, calon, new WhatsAppOtpChannel())
+        if (!verifyDefaultOtp(sc, calon)
                 || !verifyOtp(sc, calon, new EmailVerificationChannel())) {
             System.out.println("Registrasi dibatalkan.");
             return;
@@ -40,6 +40,19 @@ public class AuthMain {
 
         int id = authService.saveVerifiedMahasiswa(calon);
         System.out.println("Registrasi berhasil! ID pengguna baru: " + id + " (WA & Email terverifikasi)");
+    }
+
+    private boolean verifyDefaultOtp(Scanner sc, User user) {
+        String kode = authService.sendCode(user);
+        for (int i = 1; i <= 3; i++) {
+            String input = prompt(sc, "Masukkan kode " + authService.getDefaultChannelLabel() + ": ");
+            if (kode.equals(input)) {
+                System.out.println(authService.getDefaultChannelLabel() + " terverifikasi!");
+                return true;
+            }
+            System.out.println("[!] Kode salah (" + i + "/3)");
+        }
+        return false;
     }
 
     private boolean verifyOtp(Scanner sc, User user, VerificationChannel channel) {

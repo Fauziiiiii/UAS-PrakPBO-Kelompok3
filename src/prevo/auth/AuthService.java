@@ -31,30 +31,6 @@ public class AuthService {
         return user;
     }
 
-    public int register(
-            String nim,
-            String email,
-            String name,
-            String rawPassword,
-            String whatsapp,
-            String jurusan,
-            String prodi) {
-        if (nim == null || nim.isBlank() || email == null || email.isBlank() || name == null || name.isBlank()) {
-            throw new PrevoException("NIM, email, dan nama wajib diisi.");
-        }
-        if (rawPassword == null || rawPassword.length() < 6) {
-            throw new PrevoException("Password minimal 6 karakter.");
-        }
-        if (users.existsByNimOrEmail(nim, email)) {
-            throw new PrevoException("NIM atau email sudah terdaftar.");
-        }
-        User newUser = UserFactory.createMahasiswa(nim.trim(), email.trim(), name.trim(), rawPassword, whatsapp, jurusan, prodi);
-        int id = users.save(newUser);
-        String code = String.format("%06d", random.nextInt(1_000_000));
-        channel.sendCode(newUser, code);
-        return id;
-    }
-
     public User prepareMahasiswa(
             String nim, String email, String name, String rawPassword,
             String whatsapp, String jurusan, String prodi) {
@@ -70,6 +46,14 @@ public class AuthService {
         }
         return UserFactory.createMahasiswa(
                 nim.trim(), email.trim(), name.trim(), rawPassword, whatsapp.trim(), jurusan, prodi);
+    }
+
+    public String getDefaultChannelLabel() {
+        return channel.getChannelLabel();
+    }
+
+    public String sendCode(User user) {
+        return sendCode(user, this.channel);
     }
 
     public String sendCode(User user, VerificationChannel targetChannel) {
